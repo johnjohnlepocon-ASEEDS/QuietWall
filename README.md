@@ -60,6 +60,15 @@ With only Tracker filter enabled for selected apps, QuietWall handles supported 
 
 Android allows one active VPN per user profile. Starting QuietWall may replace another VPN or a VPN-based tracker blocker. If you rely on one for work or privacy, keep it running and skip the live test. Stopping QuietWall may require you to reconnect that VPN manually.
 
+## Want a remote VPN too?
+
+QuietWall Beta 3.26 filters traffic locally. It does not hide your public IP. Here are two ways to add remote VPN coverage.
+
+- **On the go** — For per-app firewall controls, tracker filtering and a remote VPN in one Android app, consider [Rethink DNS + Firewall](https://rethinkdns.com/app) with a compatible [WireGuard profile](https://github.com/celzero/rethink-app#readme). Android allows one active VPN per profile, so Rethink replaces QuietWall while running. Recreate your rules there and verify which apps and DNS requests use the tunnel. Keep profile files private.
+- **At home** — If your router supports a VPN client, route your phone through it and keep QuietWall running on the phone. That preserves QuietWall’s local rules. Router protection ends when you leave that network. For network-wide DNS filtering, [Pi-hole](https://docs.pi-hole.net/main/post-install/) can help if clients actually use it for DNS.
+
+These are setup suggestions. I haven’t verified every provider or router. A VPN does not make you anonymous. Check your public IP and DNS after setup, especially when switching networks.
+
 ## How DNS works
 
 DNS is like a phone book for the internet. An app asks for a domain name and gets back a network address. Tracker filter checks the lookups it receives against enabled lists and custom rules. It refuses blocked names and passes permitted requests to Android’s resolver. It cannot read encrypted page contents. Cached answers, direct addresses and apps using their own encrypted DNS may skip these checks.
