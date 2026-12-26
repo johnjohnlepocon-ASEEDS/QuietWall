@@ -1,0 +1,96 @@
+# [Beta] QuietWall 3.23 | Per-app firewall and tracker filtering for Android 10+
+
+[Download QuietWall 3.23 APK](https://github.com/johnjohnlepocon-ASEEDS/QuietWall/raw/refs/heads/main/QuietWall.apk)
+
+Created by @johnjohnlepocon-ASEEDS with help from ChatGPT and Codex by OpenAI.
+
+I built QuietWall because I wanted a quick way to decide which apps can go online. It’s working on my Samsung Galaxy S24 Ultra. I designed it for Android 10 and newer, and I’d love feedback from people using other phones, especially older Android versions.
+
+**What would you change after using it for a day?** I’m especially interested in whether the controls make sense and whether any features stop working.
+
+## New to firewalls? Start here
+
+Open **About** for setup and quick troubleshooting. **App guide** suggests a starting point by app type, even before you install something. The color key above the app list explains each choice. The name shows the recommendation and the button shows your saved choice. They can be different.
+
+Tap **Guided test** for a feature to try and record whether it worked. You stay in control. The suggestion never changes your settings for you. **Health & tips** helps separate expected blocks from connection errors. If a change causes trouble, choose Unrestricted for that app or tap Stop all. You can turn protection back on without rebuilding your lists.
+
+## Try it with one app
+
+Start with something low-risk, like a calculator. The color of the app name is my suggested setting. The colored button shows your actual choice.
+
+- **Red · Full block internet** blocks the app’s direct network access, including local network connections.
+- **Blue · Tracker filter** keeps the app online and filters known tracker domains in DNS requests QuietWall can see.
+- **Green · Unrestricted** leaves the app outside QuietWall.
+
+Choose a setting, enable its group, and tap **Start**. Android will ask for VPN permission. QuietWall uses the local VPN slot, so starting it can replace another VPN or tracker blocker. Skip this test if you rely on another VPN. QuietWall doesn’t hide your IP or change your location.
+
+Try a feature you normally use, then tap the app name to review activity. **Guided test** offers suggestions and lets you record your own result. If something breaks, switch the app to Unrestricted and reopen it. **Stop all** pauses both groups and keeps your choices.
+
+## How much protection does it provide?
+
+**Full block internet** is the strongest choice for apps you only need offline. While protection is active, it drops direct traffic routed through QuietWall. **Tracker filter** is for apps you still want online. It can reduce contact with known advertising and analytics domains, but will miss some trackers.
+
+In controlled tests during development on a Galaxy S24 Ultra, one test app could not connect under Full block. A second reached a normal HTTPS site while two tracker lookups were blocked. A third, unrestricted app stayed online. After stopping protection the blocked app reconnected. These were sample checks, not a percentage of all trackers blocked or a guarantee for every device.
+
+QuietWall cannot prevent every request sent through another app or system service. It does not scan for malware, hide information you give a website, or take away location and nearby-device permissions. Keep your phone updated and review app permissions separately.
+
+## What does QuietWall do?
+
+QuietWall combines a per-app firewall and a DNS tracker filter in one local Android VPN. You can keep a calculator offline, filter a different app and leave your browser unrestricted at the same time. The Quick Settings robot pauses or resumes protection without deleting your choices. No subscription or root access is required.
+
+- Like NetGuard, it gives individual apps an internet on/off choice.
+- Like DuckDuckGo App Tracking Protection, it aims to limit known tracker connections while keeping apps usable. QuietWall uses domain rules and shows matched lookups where Android identifies the app. It does not duplicate DuckDuckGo’s protection or include its remote VPN.
+- Like Pi-hole, it checks DNS names against blocklists. It works on this phone for selected apps, without protecting the rest of your network.
+
+This is an independent project. It does not spoof your identity, device model or GPS location. A match shows a lookup, not proof that private information leaked.
+
+## Why does Android ask for VPN permission?
+
+Android gives QuietWall a local traffic path for selected apps. The phone shows the VPN icon while it is active. Decisions happen on your device. QuietWall does not send your traffic to a remote QuietWall server or add an encrypted tunnel to the internet.
+
+With only Tracker filter enabled for selected apps, QuietWall handles supported DNS lookups. With both groups active, it also relays supported TCP and UDP connections for filtered apps through the phone’s normal network. Unsupported traffic can fail. Unrestricted apps stay outside QuietWall.
+
+Android allows one active VPN per user profile. Starting QuietWall may replace another VPN or a VPN-based tracker blocker. If you rely on one for work or privacy, keep it running and skip the live test. Stopping QuietWall may require you to reconnect that VPN manually.
+
+## How DNS works
+
+DNS is like a phone book for the internet. An app asks for a domain name and gets back a network address. Tracker filter checks the lookups it receives against enabled lists and custom rules. It refuses blocked names and passes permitted requests to Android’s resolver. It cannot read encrypted page contents. Cached answers, direct addresses and apps using their own encrypted DNS may skip these checks.
+
+**QuietWall DNS** in Quick Settings is a shortcut to Android network settings. Opening it changes nothing. You do not need to change Private DNS to try QuietWall. If you choose an external provider such as AdGuard, that provider can receive DNS queries from across the phone. Stop all in QuietWall does not undo that setting. Restore the original option in Android if needed.
+
+## Where the blocking rules come from
+
+QuietWall uses its own filtering code and publicly available lists. There is no subscription. DuckDuckGo’s Android tracker list and StevenBlack’s hosts list are enabled by default. HaGeZi Multi Light and Samsung Tracker are optional under Settings → Blocklists. Enabled lists can update automatically on unmetered networks. You can also check for updates manually.
+
+- [DuckDuckGo Android tracker list](https://github.com/duckduckgo/tracker-blocklists) · CC BY-NC-SA 4.0, noncommercial use
+- [StevenBlack hosts](https://github.com/StevenBlack/hosts) · MIT, with source notices
+- [HaGeZi DNS blocklists](https://github.com/hagezi/dns-blocklists) · GPL-3.0
+
+The list licenses differ. This is a free, noncommercial beta. You can add your own domains and exceptions without editing any of the supplied files.
+
+## Try custom filters offline
+
+Under Settings → Custom filters, enter example.org in Block and help.example.org in Allow exceptions. Test both domains before saving. The more specific rule wins. Cancel discards a draft. Save applies it to all Tracker filter apps. Restore lets you preview one of five previous versions. Pause by turning off Use custom filters and saving.
+
+## Before you test
+
+This is an early personal build. It hasn’t had an independent security audit. Please leave essential phone, banking, medical, and emergency apps alone. Protection can stop after a restart or an error. Check that QuietWall says **On** before relying on it. A list-loading error could stop protection even in Full block mode.
+
+QuietWall reads the installed app list locally and keeps activity counts in memory. Enabled blocklists can update from GitHub. Health alerts are silent by default. Allowed lookups don’t prove data was shared, and encrypted DNS or direct IP connections can escape tracker filtering.
+
+## What to include in a reply
+
+- Phone model, Android version, and QuietWall version
+- Which setting you tried and what worked or broke
+- Whether switching to Unrestricted fixed it
+- Any battery or performance change, how long you tested, and one thing you’d improve
+
+Please leave out personal browsing history, account details, and unredacted screenshots. Thanks for testing!
+
+APK SHA-256  854E1D092293AC8DE8A4A2D6456AA847F88D7CE097E2FD875E0CCB2DB7D7A4E9
+
+
+
+
+
+
