@@ -1,12 +1,20 @@
-# [Beta] QuietWall 3.23 | Per-app firewall and tracker filtering for Android 10+
+# QuietWall Beta 3.26 | Per-app firewall and tracker filtering for Android 10+
 
-[Download QuietWall 3.23 APK](https://github.com/johnjohnlepocon-ASEEDS/QuietWall/raw/refs/heads/main/QuietWall.apk)
+[Download QuietWall Beta 3.26 APK](https://github.com/johnjohnlepocon-ASEEDS/QuietWall/raw/refs/heads/main/QuietWall.apk)
 
 Created by @johnjohnlepocon-ASEEDS with help from ChatGPT and Codex by OpenAI.
 
 I built QuietWall because I wanted a quick way to decide which apps can go online. It’s working on my Samsung Galaxy S24 Ultra. I designed it for Android 10 and newer, and I’d love feedback from people using other phones, especially older Android versions.
 
 **What would you change after using it for a day?** I’m especially interested in whether the controls make sense and whether any features stop working.
+
+## New in 3.26
+
+This beta replaces the previous download. Install it over your existing QuietWall app to keep your choices. Check that protection is on after updating.
+
+- Full block waits for traffic while idle and defers loading tracker lists until a DNS lookup needs them. Screen counters refresh every two seconds. Actual battery savings will vary.
+- A warning flags blocked traffic in 20 distinct seconds within a minute. Tap to review the app’s battery settings. This indicates possible retries and does not measure battery drain.
+- The warning is limited to once per app every 30 minutes per session. Health alerts are silent by default. You can change the sound under Settings → Health alerts.
 
 ## New to firewalls? Start here
 
@@ -74,7 +82,7 @@ Under Settings → Custom filters, enter example.org in Block and help.example.o
 
 ## Before you test
 
-This is an early personal build. It hasn’t had an independent security audit. Please leave essential phone, banking, medical, and emergency apps alone. Protection can stop after a restart or an error. Check that QuietWall says **On** before relying on it. A list-loading error could stop protection even in Full block mode.
+This is an early personal build. It hasn’t had an independent security audit. Please leave essential phone, banking, medical, and emergency apps alone. Protection can stop after a restart or an error. Check that QuietWall says **On** before relying on it. If a list fails to load in Tracker filter or combined mode, check the protection status before continuing.
 
 QuietWall reads the installed app list locally and keeps activity counts in memory. Enabled blocklists can update from GitHub. Health alerts are silent by default. Allowed lookups don’t prove data was shared, and encrypted DNS or direct IP connections can escape tracker filtering.
 
@@ -87,10 +95,4 @@ QuietWall reads the installed app list locally and keeps activity counts in memo
 
 Please leave out personal browsing history, account details, and unredacted screenshots. Thanks for testing!
 
-APK SHA-256  854E1D092293AC8DE8A4A2D6456AA847F88D7CE097E2FD875E0CCB2DB7D7A4E9
-
-
-
-
-
-
+APK SHA-256  4F8CFDC634A948A1618E50751294803CD085E2B8EF1AAABEDA159B930651282E
