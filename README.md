@@ -8,6 +8,22 @@ I built QuietWall because I wanted a quick way to decide which apps can go onlin
 
 **What would you change after using it for a day?** I’m especially interested in whether the controls make sense and whether any features stop working.
 
+## Optional test builds
+
+**Choose one.** Both signed APKs update the same Android app. Try 3.28 first if you want to test both. Android normally blocks downgrades, and uninstalling clears settings and saved profiles. Use a spare device and recheck protection after updating. Keep 3.26 if you prefer to skip experimental changes.
+
+- [Recovery beta 3.28 APK](https://github.com/johnjohnlepocon-ASEEDS/QuietWall/raw/refs/heads/main/QuietWall-Recovery-3.28.apk) adds restart attempts, silent-by-default alerts, and fallback to bundled lists if a downloaded list fails to load. Go to **Settings → Health alerts → Recovery log** to review or clear the last 50 events. The log stays on the phone and may include Android's exit reason, the last QuietWall operation, network type and power state. Crash history requires Android 11+. Suggestions are diagnostic clues. They cannot identify another app as the cause.
+- [WireGuard preview 3.29 APK](https://github.com/johnjohnlepocon-ASEEDS/QuietWall/raw/refs/heads/main/QuietWall-WireGuard-3.29-preview.apk) includes the recovery changes and adds **Settings → Personal VPN**. With protection stopped, import a trusted single-peer WireGuard profile with an IPv4 address, IPv4 DNS and a default IPv4 route. Enable WireGuard, assign blue Tracker filter apps and tap Start. Only those blue apps use the remote tunnel. Red apps stay blocked when their group is active. Green and protected apps use their normal connection. The profile is encrypted on the device. Keep the original file private.
+
+**Protection can lapse.** Android can delay or skip a restart. Recovery is capped at three attempts in five minutes. A deliberate stop or VPN permission loss requires manual action. Neither build provides a system kill switch. The Galaxy S24 Ultra test used a simulated VPN interface for process recovery and local test peers for encrypted packets. Real-provider routing, DNS and IPv6 leaks, and network changes remain unverified. Avoid sensitive traffic while testing. No VPN subscription or server is included.
+
+Please report your build, phone model, Android version, steps, expected result and actual result in the [XDA discussion](https://xdaforums.com/t/app-android-10-quietwall-beta-3-26-per-app-firewall-and-dns-tracker-filtering.4814844/). Never post profiles, keys, personal logs or identifying screenshots.
+
+### SHA-256 checksums for testers
+
+- Recovery 3.28 — 081704CC48897D5076B446EB50841E0708A94C1D8796E3C20200F68D135AAC7A
+- WireGuard 3.29 — 347DBF4533ED22EC51F80E0216A9AF444F065542B34CB08F7946A882737639B0
+
 ## New in 3.26
 
 This beta replaces the previous download. Install it over your existing QuietWall app to keep your choices. Check that protection is on after updating.
@@ -104,4 +120,5 @@ QuietWall reads the installed app list locally and keeps activity counts in memo
 
 Please leave out personal browsing history, account details, and unredacted screenshots. Thanks for testing!
 
-APK SHA-256  4F8CFDC634A948A1618E50751294803CD085E2B8EF1AAABEDA159B930651282E
+3.26 APK SHA-256  4F8CFDC634A948A1618E50751294803CD085E2B8EF1AAABEDA159B930651282E
+
